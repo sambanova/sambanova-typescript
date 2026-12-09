@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.12.0](https://github.com/sambanova/sambanova-typescript/compare/v1.11.1...v1.12.0) (2026-12-09)
+
+
+### Features
+
+* **api:** add accepted chat completions and Messages request parameters (DOC-2957) ([433a14c](https://github.com/sambanova/sambanova-typescript/commit/433a14cd10c589d2d1d1a970580779ba9601f113))
+
 ## [1.11.1](https://github.com/sambanova/sambanova-typescript/compare/v1.11.0...v1.11.1) (2026-11-19)
 
 
