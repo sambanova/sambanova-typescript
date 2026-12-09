@@ -1379,10 +1379,38 @@ export interface MessageCreateParamsBase {
     | 'gpt-oss-120b';
 
   /**
+   * Body param: Prompt-caching control. Accepted for Anthropic API compatibility.
+   */
+  cache_control?: MessageCreateParams.CacheControl | null;
+
+  /**
    * Body param: Existing code-execution container ID to reuse. **In v1**: silently
    * dropped
    */
   container?: string | null;
+
+  /**
+   * Body param: Context-editing configuration. **In v1**: silently dropped; context
+   * editing is not implemented.
+   */
+  context_management?: unknown | null;
+
+  /**
+   * Body param: Request diagnostics. Accepted for Anthropic API compatibility.
+   */
+  diagnostics?: MessageCreateParams.Diagnostics | null;
+
+  /**
+   * Body param: Inference region preference. Accepted for Anthropic API
+   * compatibility.
+   */
+  inference_geo?: string | null;
+
+  /**
+   * Body param: Remote MCP server definitions. **In v1**: silently dropped; no MCP
+   * connection is established.
+   */
+  mcp_servers?: Array<unknown> | null;
 
   /**
    * Body param: Free-form metadata attached to the request. Currently only `user_id`
@@ -1391,9 +1419,26 @@ export interface MessageCreateParamsBase {
   metadata?: MessageCreateParams.Metadata;
 
   /**
+   * Body param: Output configuration.
+   */
+  output_config?: MessageCreateParams.OutputConfig;
+
+  /**
+   * Body param: Deprecated structured-output setting. **In v1**: silently dropped;
+   * structured output is not supported.
+   */
+  output_format?: unknown | null;
+
+  /**
    * Body param: Service-tier preference. **In v1**: silently dropped
    */
   service_tier?: 'auto' | 'standard_only' | null;
+
+  /**
+   * Body param: Generation speed preference (`standard` or `fast`). Accepted for
+   * Anthropic API compatibility.
+   */
+  speed?: string | null;
 
   /**
    * Body param: Custom strings that, when generated, cause the model to stop.
@@ -2384,6 +2429,22 @@ export namespace MessageCreateParams {
   }
 
   /**
+   * Prompt-caching control. Accepted for Anthropic API compatibility.
+   */
+  export interface CacheControl {
+    type: 'ephemeral';
+
+    ttl?: '5m' | '1h';
+  }
+
+  /**
+   * Request diagnostics. Accepted for Anthropic API compatibility.
+   */
+  export interface Diagnostics {
+    previous_message_id?: string | null;
+  }
+
+  /**
    * Free-form metadata attached to the request. Currently only `user_id` Additional
    * fields are accepted but ignored.
    */
@@ -2395,6 +2456,16 @@ export namespace MessageCreateParams {
     user_id?: string | null;
 
     [k: string]: unknown;
+  }
+
+  /**
+   * Output configuration.
+   */
+  export interface OutputConfig {
+    /**
+     * Reasoning effort for models that support it.
+     */
+    effort?: 'low' | 'medium' | 'high' | 'xhigh' | 'max';
   }
 
   /**

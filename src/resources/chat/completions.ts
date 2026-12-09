@@ -775,11 +775,23 @@ export interface CompletionCreateParamsBase {
     | 'gpt-oss-120b';
 
   /**
+   * Audio-output parameters. Accepted for OpenAI API compatibility; audio output is
+   * not supported.
+   */
+  audio?: unknown | null;
+
+  /**
    * A dictionary of additional keyword arguments to pass into the chat template. Use
    * this to provide extra context or parameters that the model's chat template can
    * process. Keys must be strings; values may be any valid JSON type.
    */
   chat_template_kwargs?: CompletionCreateParams.ChatTemplateKwargs | null;
+
+  /**
+   * If true, the response includes a `queue_metrics` object with queueing metrics
+   * for the request.
+   */
+  enable_queue_metrics?: boolean | null;
 
   /**
    * Number between -2.0 and 2.0. Positive values penalize new tokens based on their
@@ -788,6 +800,24 @@ export interface CompletionCreateParamsBase {
    * compatibility
    */
   frequency_penalty?: number;
+
+  /**
+   * Deprecated OpenAI field, replaced by `tool_choice`. Accepted for OpenAI API
+   * compatibility; has no effect.
+   */
+  function_call?: string | unknown | null;
+
+  /**
+   * Deprecated OpenAI field, replaced by `tools`. Accepted for OpenAI API
+   * compatibility; the deprecated function-calling mechanism is not implemented.
+   */
+  functions?: Array<unknown> | null;
+
+  /**
+   * Whether to ignore the EOS token and continue generating tokens after the EOS
+   * token is generated.
+   */
+  ignore_eos?: boolean | null;
 
   /**
    * Modify the likelihood of specified tokens appearing in the generation. Accepts a
@@ -822,6 +852,33 @@ export interface CompletionCreateParamsBase {
   max_tokens?: number | null;
 
   /**
+   * Request metadata. Accepted for OpenAI API compatibility; has no effect.
+   */
+  metadata?: unknown | null;
+
+  /**
+   * Minimum-probability sampling floor. Accepted for compatibility; has no effect.
+   */
+  min_p?: number | null;
+
+  /**
+   * Minimum number of tokens to generate. Accepted for compatibility; has no effect.
+   */
+  min_tokens?: number | null;
+
+  /**
+   * Output modalities. Accepted for OpenAI API compatibility; only text output is
+   * generated.
+   */
+  modalities?: Array<string> | null;
+
+  /**
+   * Moderation configuration. Accepted for OpenAI API compatibility; moderation is
+   * not implemented.
+   */
+  moderation?: unknown | string | null;
+
+  /**
    * How many completions to generate for each prompt. **Note:** Because this
    * parameter generates many completions, it can quickly consume your token quota.
    * Use carefully and ensure that you have reasonable settings for `max_tokens`.
@@ -834,11 +891,32 @@ export interface CompletionCreateParamsBase {
   parallel_tool_calls?: boolean | null;
 
   /**
+   * Predicted-output configuration. Accepted for OpenAI API compatibility; has no
+   * effect.
+   */
+  prediction?: unknown | null;
+
+  /**
    * Number between -2.0 and 2.0. Positive values penalize new tokens based on
    * whether they appear in the text so far, increasing the model's likelihood to
    * talk about new topics. Not currently implemented; accepted for API compatibility
    */
   presence_penalty?: number | null;
+
+  /**
+   * Prompt-cache key. Accepted for OpenAI API compatibility; has no effect.
+   */
+  prompt_cache_key?: string | null;
+
+  /**
+   * Prompt-cache options. Accepted for OpenAI API compatibility; has no effect.
+   */
+  prompt_cache_options?: unknown | null;
+
+  /**
+   * Prompt-cache retention. Accepted for OpenAI API compatibility; has no effect.
+   */
+  prompt_cache_retention?: string | null;
 
   /**
    * Value specifying the amount of reasoning the model is allowed to do, increasing
@@ -872,6 +950,12 @@ export interface CompletionCreateParamsBase {
     | null;
 
   /**
+   * End-user identifier for safety monitoring. Accepted for OpenAI API
+   * compatibility; has no effect.
+   */
+  safety_identifier?: string | null;
+
+  /**
    * If specified, our system will make a best effort to sample deterministically,
    * such that repeated requests with the same `seed` and parameters should return
    * the same result. Determinism is not guaranteed, and you should refer to the
@@ -880,10 +964,27 @@ export interface CompletionCreateParamsBase {
   seed?: number | null;
 
   /**
+   * Service tier. Accepted for OpenAI API compatibility; differentiated service
+   * tiers are not implemented, so every request uses the same tier.
+   */
+  service_tier?: string | null;
+
+  /**
    * Sequences where the API will stop generating tokens. The returned text will not
    * contain the stop sequence.
    */
   stop?: string | null | Array<string>;
+
+  /**
+   * Sequences where the model stops generating the response. Same as `stop`.
+   */
+  stop_sequences?: string | Array<string> | null;
+
+  /**
+   * Whether to store the request. Accepted for OpenAI API compatibility; requests
+   * are not stored.
+   */
+  store?: boolean | null;
 
   /**
    * If set, partial message deltas will be sent. Tokens will be sent as data-only
@@ -945,6 +1046,22 @@ export interface CompletionCreateParamsBase {
    * or temperature but not more than one of these.
    */
   top_p?: number | null;
+
+  /**
+   * A unique identifier representing your end-user.
+   */
+  user?: string | null;
+
+  /**
+   * Response-verbosity hint. Accepted for OpenAI API compatibility; has no effect.
+   */
+  verbosity?: string | null;
+
+  /**
+   * Web-search configuration. Accepted for OpenAI API compatibility; built-in web
+   * search is not supported.
+   */
+  web_search_options?: unknown | null;
 }
 
 export namespace CompletionCreateParams {
