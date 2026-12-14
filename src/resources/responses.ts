@@ -454,10 +454,11 @@ export namespace ResponseResponse {
       type: 'input_image';
 
       /**
-       * The detail level for image processing. "auto" lets the model decide. "low" uses
-       * a fixed low-res tile. "high" enables high-res tiling.
+       * Image processing detail. Every image is processed with the model's single fixed
+       * pipeline, so only `auto` and `original` are accepted; `low` and `high` return a
+       * 400 error.
        */
-      detail?: 'auto' | 'low' | 'high' | null;
+      detail?: 'auto' | 'original' | null;
     }
 
     /**
@@ -1134,10 +1135,11 @@ export namespace ResponseStreamEvent {
         type: 'input_image';
 
         /**
-         * The detail level for image processing. "auto" lets the model decide. "low" uses
-         * a fixed low-res tile. "high" enables high-res tiling.
+         * Image processing detail. Every image is processed with the model's single fixed
+         * pipeline, so only `auto` and `original` are accepted; `low` and `high` return a
+         * 400 error.
          */
-        detail?: 'auto' | 'low' | 'high' | null;
+        detail?: 'auto' | 'original' | null;
       }
 
       /**
@@ -2226,10 +2228,11 @@ export namespace ResponseStreamEvent {
         type: 'input_image';
 
         /**
-         * The detail level for image processing. "auto" lets the model decide. "low" uses
-         * a fixed low-res tile. "high" enables high-res tiling.
+         * Image processing detail. Every image is processed with the model's single fixed
+         * pipeline, so only `auto` and `original` are accepted; `low` and `high` return a
+         * 400 error.
          */
-        detail?: 'auto' | 'low' | 'high' | null;
+        detail?: 'auto' | 'original' | null;
       }
 
       /**
@@ -2683,10 +2686,11 @@ export namespace ResponseCreateResponse {
         type: 'input_image';
 
         /**
-         * The detail level for image processing. "auto" lets the model decide. "low" uses
-         * a fixed low-res tile. "high" enables high-res tiling.
+         * Image processing detail. Every image is processed with the model's single fixed
+         * pipeline, so only `auto` and `original` are accepted; `low` and `high` return a
+         * 400 error.
          */
-        detail?: 'auto' | 'low' | 'high' | null;
+        detail?: 'auto' | 'original' | null;
       }
 
       /**
@@ -3775,10 +3779,11 @@ export namespace ResponseCreateResponse {
         type: 'input_image';
 
         /**
-         * The detail level for image processing. "auto" lets the model decide. "low" uses
-         * a fixed low-res tile. "high" enables high-res tiling.
+         * Image processing detail. Every image is processed with the model's single fixed
+         * pipeline, so only `auto` and `original` are accepted; `low` and `high` return a
+         * 400 error.
          */
-        detail?: 'auto' | 'low' | 'high' | null;
+        detail?: 'auto' | 'original' | null;
       }
 
       /**
@@ -3975,7 +3980,15 @@ export interface ResponseCreateParamsBase {
    * The model ID to use (e.g. gpt-oss-120b). See available
    * [models](https://docs.sambanova.ai/docs/en/models/sambacloud-models)
    */
-  model: (string & {}) | 'GLM-5.3' | 'MiniMax-M3' | 'MiniMax-M3.1-Flash' | 'gemma-4-31B-it' | 'gpt-oss-120b';
+  model:
+    | (string & {})
+    | 'GLM-5.3'
+    | 'MiniMax-M3'
+    | 'MiniMax-M3.1-Flash'
+    | 'Nemotron-3-Ultra'
+    | 'Qwen3-235B-A22B-Instruct-2507'
+    | 'gemma-4-31B-it'
+    | 'gpt-oss-120b';
 
   /**
    * Number between -2.0 and 2.0. Positive values penalize new tokens based on their
@@ -4275,10 +4288,11 @@ export namespace ResponseCreateParams {
       type: 'input_image';
 
       /**
-       * The detail level for image processing. "auto" lets the model decide. "low" uses
-       * a fixed low-res tile. "high" enables high-res tiling.
+       * Image processing detail. Every image is processed with the model's single fixed
+       * pipeline, so only `auto` and `original` are accepted; `low` and `high` return a
+       * 400 error.
        */
-      detail?: 'auto' | 'low' | 'high' | null;
+      detail?: 'auto' | 'original' | null;
     }
 
     /**

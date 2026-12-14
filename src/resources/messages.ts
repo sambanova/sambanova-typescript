@@ -1375,19 +1375,21 @@ export interface MessageCreateParamsBase {
     | 'Meta-Llama-3.3-70B-Instruct'
     | 'MiniMax-M3'
     | 'MiniMax-M3.1-Flash'
+    | 'Nemotron-3-Ultra'
+    | 'Qwen3-235B-A22B-Instruct-2507'
     | 'gemma-4-31B-it'
     | 'gpt-oss-120b';
 
   /**
    * Body param: Prompt-caching control. Accepted for Anthropic API compatibility.
    */
-  cache_control?: MessageCreateParams.CacheControl | null;
+  cache_control?: MessageCreateParams.CacheControl;
 
   /**
    * Body param: Existing code-execution container ID to reuse. **In v1**: silently
    * dropped
    */
-  container?: string | null;
+  container?: string;
 
   /**
    * Body param: Context-editing configuration. **In v1**: silently dropped; context
@@ -1404,13 +1406,13 @@ export interface MessageCreateParamsBase {
    * Body param: Inference region preference. Accepted for Anthropic API
    * compatibility.
    */
-  inference_geo?: string | null;
+  inference_geo?: string;
 
   /**
    * Body param: Remote MCP server definitions. **In v1**: silently dropped; no MCP
    * connection is established.
    */
-  mcp_servers?: Array<unknown> | null;
+  mcp_servers?: Array<unknown>;
 
   /**
    * Body param: Free-form metadata attached to the request. Currently only `user_id`
@@ -1424,32 +1426,32 @@ export interface MessageCreateParamsBase {
   output_config?: MessageCreateParams.OutputConfig;
 
   /**
-   * Body param: Deprecated structured-output setting. **In v1**: silently dropped;
-   * structured output is not supported.
+   * Body param: Deprecated structured-output setting. Only `null` (unset) is
+   * accepted; structured output is not supported.
    */
   output_format?: unknown | null;
 
   /**
    * Body param: Service-tier preference. **In v1**: silently dropped
    */
-  service_tier?: 'auto' | 'standard_only' | null;
+  service_tier?: 'auto' | 'standard_only';
 
   /**
    * Body param: Generation speed preference (`standard` or `fast`). Accepted for
    * Anthropic API compatibility.
    */
-  speed?: string | null;
+  speed?: 'standard' | 'fast' | null;
 
   /**
    * Body param: Custom strings that, when generated, cause the model to stop.
    */
-  stop_sequences?: Array<string> | null;
+  stop_sequences?: Array<string>;
 
   /**
    * Body param: If true, the response is a sequence of Server-Sent Events whose
    * payloads conform to `MessageStreamEvent`.
    */
-  stream?: boolean | null;
+  stream?: boolean;
 
   /**
    * Body param: System prompt for the conversation. Accepts either a single string
@@ -1460,17 +1462,16 @@ export interface MessageCreateParamsBase {
   system?: string | Array<MessageCreateParams.SystemTextBlockArray>;
 
   /**
-   * Body param: Sampling temperature in `[0.0, 2.0]`. Higher values produce more
+   * Body param: Sampling temperature in `[0.0, 1.0]`. Higher values produce more
    * random output, lower values more deterministic. Adjust only one of
    * `temperature`, `top_p`, `top_k`.
    */
-  temperature?: number | null;
+  temperature?: number;
 
   /**
-   * Body param: Controls Anthropic-style extended thinking. **In v1**: only
-   * `type:"disabled"` is silently accepted as a no-op; `type:"enabled"` and
-   * `type:"adaptive"` return a 400 `invalid_request_error`
-   * (`unsupported_parameter`).
+   * Body param: Controls Anthropic-style extended thinking. `GLM-5.3`,
+   * `gpt-oss-120b` and `gpt-oss-20b` always reason, so `type:"disabled"` returns a
+   * 400 error for them.
    */
   thinking?:
     | MessageCreateParams.MessageThinkingDisabled
@@ -1484,25 +1485,24 @@ export interface MessageCreateParamsBase {
     | MessageCreateParams.MessageToolChoiceAuto
     | MessageCreateParams.MessageToolChoiceAny
     | MessageCreateParams.MessageToolChoiceNone
-    | MessageCreateParams.MessageToolChoiceTool
-    | null;
+    | MessageCreateParams.MessageToolChoiceTool;
 
   /**
    * Body param: Tool definitions the model may call.
    */
-  tools?: Array<MessageCreateParams.Tool> | null;
+  tools?: Array<MessageCreateParams.Tool>;
 
   /**
    * Body param: Top-k sampling. Considers only the K most likely tokens at each
    * step. Must be at least 1.
    */
-  top_k?: number | null;
+  top_k?: number;
 
   /**
    * Body param: Nucleus sampling. Considers tokens with cumulative probability mass
    * up to `top_p`.
    */
-  top_p?: number | null;
+  top_p?: number;
 
   /**
    * Header param: Anthropic API version header sent by the official `anthropic` SDK.
@@ -1510,8 +1510,6 @@ export interface MessageCreateParamsBase {
    * for drop-in SDK compatibility.
    */
   'anthropic-version'?: string;
-
-  [k: string]: unknown;
 }
 
 export namespace MessageCreateParams {
@@ -2466,6 +2464,12 @@ export namespace MessageCreateParams {
      * Reasoning effort for models that support it.
      */
     effort?: 'low' | 'medium' | 'high' | 'xhigh' | 'max';
+
+    /**
+     * Structured-output setting. Only `null` (unset) is accepted; structured output is
+     * not supported.
+     */
+    format?: unknown | null;
   }
 
   /**
@@ -2692,9 +2696,7 @@ export interface MessageCreateParamsNonStreaming extends MessageCreateParamsBase
    * Body param: If true, the response is a sequence of Server-Sent Events whose
    * payloads conform to `MessageStreamEvent`.
    */
-  stream?: false | null;
-
-  [k: string]: unknown;
+  stream?: false;
 }
 
 export interface MessageCreateParamsStreaming extends MessageCreateParamsBase {
@@ -2703,8 +2705,6 @@ export interface MessageCreateParamsStreaming extends MessageCreateParamsBase {
    * payloads conform to `MessageStreamEvent`.
    */
   stream: true;
-
-  [k: string]: unknown;
 }
 
 export interface MessageCountTokensParams {
@@ -2727,10 +2727,9 @@ export interface MessageCountTokensParams {
   system?: string | Array<MessageCountTokensParams.SystemTextBlockArray>;
 
   /**
-   * Body param: Controls Anthropic-style extended thinking. **In v1**: only
-   * `type:"disabled"` is silently accepted as a no-op; `type:"enabled"` and
-   * `type:"adaptive"` return a 400 `invalid_request_error`
-   * (`unsupported_parameter`).
+   * Body param: Controls Anthropic-style extended thinking. `GLM-5.3`,
+   * `gpt-oss-120b` and `gpt-oss-20b` always reason, so `type:"disabled"` returns a
+   * 400 error for them.
    */
   thinking?:
     | MessageCountTokensParams.MessageThinkingDisabled
