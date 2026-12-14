@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.13.0](https://github.com/sambanova/sambanova-typescript/compare/v1.12.0...v1.13.0) (2026-12-14)
+
+
+### Features
+
+* **api:** align schemas with SambaStack 3.0.1 strict validation and add 3.0.1 models ([4b5ff04](https://github.com/sambanova/sambanova-typescript/commit/4b5ff04e5a94ab2059ff6f33ee4a38087a35997b))
+
 ## [1.12.0](https://github.com/sambanova/sambanova-typescript/compare/v1.11.1...v1.12.0) (2026-12-09)
 
 
